@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# OS Temp Files
+.DS_Store
+Thumbs.db
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Logs & Temporary Files
+*.log
+tmp/
+.cache/

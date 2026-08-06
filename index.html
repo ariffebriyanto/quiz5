@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Sistem Informasi Perbankan & EF Core</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <div class="header-wrapper">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-title">
+          <h1>Quiz Perbankan & EF Core</h1>
+          <span>Banking System & Entity Framework</span>
+        </div>
+      </div>
+      <div class="timer-badge" id="timerBadge" style="display: none;">
+        <span class="timer-icon">⏱️</span>
+        <span class="timer-text" id="timerDisplay">05:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- SCREEN 1: Welcome & Rules -->
+    <section id="startScreen" class="screen active">
+      <div class="hero-card">
+        <h2 class="hero-title">Evaluasi Sistem Informasi Perbankan & EF Core</h2>
+        <p class="hero-subtitle">
+          Uji pemahaman Anda tentang arsitektur transaksi perbankan, ledger, ACID, serta implementasi Entity Framework Core (DbContext, Concurrency, & Performance).
+        </p>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <div class="rule-icon">📋</div>
+            <div class="rule-info">
+              <h4>25 Total Soal</h4>
+              <p>20 Pilihan Ganda (MCQ) & 5 Essay Melengkapi Istilah/Method.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">⏱️</div>
+            <div class="rule-info">
+              <h4>Batas Waktu 5 Menit</h4>
+              <p>Waktu berjalan otomatis begitu kuis dimulai (300 detik).</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">🔒</div>
+            <div class="rule-info">
+              <h4>Anti-Restart / Lock</h4>
+              <p>Tidak bisa reset / ulang soal saat kuis berjalan. Refresh browser tidak akan mengulang waktu.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">💡</div>
+            <div class="rule-info">
+              <h4>Pembahasan Lengkap</h4>
+              <p>Penjelasan detail untuk setiap jawaban tersedia di akhir sesi kuis.</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="startBtn" class="btn-primary">
+          Mulai Kuis Sekarang ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: Active Quiz View -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-info">
+          <span class="badge-cat" id="categoryBadge">Perbankan</span>
+          <span class="q-counter" id="qCounterText">Soal 1 dari 25</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-text" id="questionText">
+          Loading soal...
+        </div>
+
+        <div id="optionsContainer">
+          <!-- Dynamic MCQ options or Essay input -->
+        </div>
+      </div>
+
+      <div class="nav-controls">
+        <button id="prevBtn" class="btn-secondary" disabled>← Sebelumnya</button>
+        
+        <div style="display: flex; gap: 10px;">
+          <button id="nextBtn" class="btn-primary" style="padding: 12px 28px;">Selanjutnya →</button>
+          <button id="submitBtn" class="btn-success">Selesai & Submit</button>
+        </div>
+      </div>
+
+      <!-- Drawer Grid Navigator -->
+      <div class="grid-nav" id="gridNav">
+        <!-- Rendered by JS: Buttons 1 to 25 -->
+      </div>
+    </section>
+
+    <!-- SCREEN 3: Results & Explanations -->
+    <section id="resultScreen" class="screen">
+      <div class="results-card">
+        <div class="score-overview">
+          <div class="score-circle">
+            <div class="score-num" id="scorePercent">0%</div>
+            <div class="score-max" id="scoreDetail">0 / 25 Benar</div>
+          </div>
+          <h3 class="score-status" id="scoreStatusTitle">Hasil Evaluasi</h3>
+          <p class="score-desc" id="scoreStatusDesc">Berikut adalah rangkuman performa dan pembahasan lengkap untuk setiap nomor soal.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h5>Total Benar</h5>
+            <p id="statCorrect" style="color: var(--success-color);">0</p>
+          </div>
+          <div class="stat-card">
+            <h5>Total Salah</h5>
+            <p id="statIncorrect" style="color: var(--danger-color);">0</p>
+          </div>
+          <div class="stat-card">
+            <h5>Waktu Digunakan</h5>
+            <p id="statTime">00:00</p>
+          </div>
+          <div class="stat-card">
+            <h5>Status Selesai</h5>
+            <p id="statCompletion" style="color: var(--primary-accent);">Lengkap</p>
+          </div>
+        </div>
+
+        <div class="review-header">
+          <h4 class="review-title">Pembahasan Kuis & Kunci Jawaban</h4>
+        </div>
+
+        <div id="explanationsList">
+          <!-- Rendered explanations for 25 questions -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Quiz Sistem Informasi Perbankan & EF Core. All rights reserved.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
